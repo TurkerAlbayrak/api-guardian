@@ -1,0 +1,39 @@
+{
+  "name": "api-guardian",
+  "version": "1.0.0",
+  "description": "A lightweight API security gateway analyzer for detecting misconfigurations, exposure risks, and missing protections in APIs",
+  "main": "index.js",
+  "bin": {
+    "api-guardian": "./cli/index.js"
+  },
+  "scripts": {
+    "start": "node cli/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "api-security",
+    "security-audit",
+    "cors",
+    "rate-limiting",
+    "owasp",
+    "cli",
+    "api-gateway"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "files": [
+    "cli",
+    "core",
+    "scanners",
+    "detectors",
+    "report",
+    "bonus",
+    "index.js"
+  ]
+}

@@ -1,0 +1,34 @@
+API güvenliği genelde deploy sonrası ya da bir saldırı sonrası gündeme geliyor. Oysa birçok risk, gateway ve HTTP yanıtlarında pasif inceleme ile erken tespit edilebilir.
+
+Bu yüzden api-guardian adlı bir CLI aracı geliştirdim.
+
+api-guardian, hedef API'ye zarar vermeyen pasif analiz yapıyor. Saldırı veya exploit denemesi yok; yalnızca HTTP yanıtları ve gateway davranışı inceleniyor.
+
+Aracın kontrol ettiği alanlar:
+
+- Rate limiting: 429 yanıtları, Retry-After ve rate-limit header'ları
+- CORS: wildcard origin, credentials kombinasyonu, origin reflection
+- Header sızıntıları: Server versiyonu, framework bilgisi, debug header'ları
+- Hassas veri sızıntısı: e-posta, JWT, şifre alanları, iç IP, veritabanı hata mesajları
+- Güvenlik header'ları: CSP, HSTS, X-Content-Type-Options ve diğerleri
+
+Kullanım tek satır:
+
+api-guardian https://api.example.com
+
+Ek özellikler:
+
+- JSON çıktı (otomasyon ve dashboard için)
+- CI/CD security gate modu (--fail-on-high-risk)
+- OpenAPI/Swagger ve GraphQL endpoint tespiti
+- Postman collection export
+
+Risk skoru 0-100 arasında hesaplanıyor ve her bulgu için somut öneriler sunuluyor.
+
+Node.js 18+ ile çalışıyor, harici bağımlılık minimum.
+
+Proje açık kaynak ve GitHub'da:
+
+https://github.com/TurkerAlbayrak/api-guardian
+
+API güvenliğini pipeline'a entegre etmek isteyen backend ve platform ekipleri için faydalı olacağını düşünüyorum. Geri bildirimlere açığım.
